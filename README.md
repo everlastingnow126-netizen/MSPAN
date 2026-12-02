@@ -130,10 +130,20 @@ per-substance brain maps.
 
 ## Methods for publications
 
-`python MSPAN/make_methods*.py` regenerates ready-to-edit Materials &
-Methods drafts (docx + md): full 8-section version with equations (1)–(6),
-a single condensed paragraph, and a one-paragraph variant with display
-equations preserved verbatim.
+Two levels of documentation are provided:
+
+* **[METHODS.md](METHODS.md)** — the complete technical record of every
+  pipeline stage, parameter, threshold, equation and reproduction
+  command (for this repository's users and for reviewers).
+* **`python MSPAN/make_methods_paper.py`** — regenerates the concise,
+  biologist-facing Materials & Methods draft for the manuscript
+  (docx + md; 7 sections, equations (1)–(6) each followed by a
+  plain-language reading).
+
+Additional variants: `make_methods.py` (full 8-section docx),
+`make_methods_short.py` (single condensed paragraph),
+`make_methods_oneparagraph.py` (one paragraph, display equations
+preserved verbatim), `make_explainer_full.py` (layperson explainer).
 
 ## Citation & license
 
