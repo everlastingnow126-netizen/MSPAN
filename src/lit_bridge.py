@@ -63,14 +63,18 @@ def trend_en(t: str) -> str:
         out = out.replace(zh, en)
     return out
 
-DEFAULT_A_LIB = ROOT.parent / "A库" / "pubmed_meta_miner"
+DEFAULT_A_LIB = ROOT.parent / "A-lib" / "pubmed_meta_miner"
 
 
 def a_lib_dir() -> "Path":
-    """A库 目录: 环境变量 > 开发布局(../A库) > 便携布局(ROOT/A库)。"""
+    """A-lib tool directory. Candidate order: A_LIB_DIR env var, then
+    development layouts (../A-lib, ../A库), then self-contained layouts
+    (ROOT/A-lib for GitHub clones, ROOT/A库 for the portable edition)."""
     env = os.environ.get("A_LIB_DIR")
     cands = ([Path(env)] if env else []) + [
+        ROOT.parent / "A-lib" / "pubmed_meta_miner",
         ROOT.parent / "A库" / "pubmed_meta_miner",
+        ROOT / "A-lib" / "pubmed_meta_miner",
         ROOT / "A库" / "pubmed_meta_miner",
     ]
     for c in cands:

@@ -127,27 +127,27 @@ reconstructs the full profile while optimizing three auxiliary losses:
 * masked-token classification over V = 5 quantile bins (cross-entropy;
   DTIAM Eq. 4):
 
-  `L_tok = -(1/N) SUM_{i in mask} SUM_{j=1..V} y_ij log p_ij   (2)`
+  `L_tok = -(1/N) SUM_{i in mask} SUM_{j=1..V} y_ij log p_ij   (1)`
 
 * masked-value regression (mean squared error; DTIAM Eq. 5):
 
-  `L_val = (1/N) SUM_{i in mask} (y_i - y_hat_i)^2   (3)`
+  `L_val = (1/N) SUM_{i in mask} (y_i - y_hat_i)^2   (2)`
 
 * multi-label database-membership prediction (binary cross-entropy;
   DTIAM Eq. 6): each of M = 3 sources (MV3D / ageing / MBSMA) is
   predicted from the profile by logistic regression:
 
-  `L_mem = -(1/M) SUM_{k=1..M} [y_k log p_k + (1-y_k) log(1-p_k)]   (4)`
+  `L_mem = -(1/M) SUM_{k=1..M} [y_k log p_k + (1-y_k) log(1-p_k)]   (3)`
 
 * total pre-training objective (DTIAM Eq. 7):
 
-  `L_pre = L_tok + L_val + L_mem   (5)`
+  `L_pre = L_tok + L_val + L_mem   (4)`
 
 Latent embeddings z = hidden activations of the reconstruction MLP.
 
 **(ii) Self-attention map** over regional profiles (DTIAM Eqs. 1–3):
 
-`Attention(Q, K, V) = softmax(Q K^T / sqrt(d)) V   (1)`
+`Attention(Q, K, V) = softmax(Q K^T / sqrt(d)) V   (5)`
 
 reported as a region-by-region co-activation heatmap.
 
