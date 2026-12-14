@@ -19,6 +19,7 @@ brainglobe/
 *.docx
 *.xlsx
 *.png
+!assets/MSPAN_overview.png
 results/
 *_last_error.log
 settings.json
