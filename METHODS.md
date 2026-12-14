@@ -202,7 +202,6 @@ python MSPAN/make_methods.py               # full 8-section version
 python MSPAN/make_methods_paper.py          # concise biologist-facing version
 python MSPAN/make_methods_short.py          # single condensed paragraph
 python MSPAN/make_methods_oneparagraph.py  # one paragraph, display equations
-python MSPAN/make_explainer_full.py         # layperson explainer (zh)
 ```
 
 Every run writes `results/MSPAN_<timestamp>/` containing the workbook

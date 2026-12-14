@@ -141,9 +141,17 @@ Two levels of documentation are provided:
   plain-language reading).
 
 Additional variants: `make_methods.py` (full 8-section docx),
-`make_methods_short.py` (single condensed paragraph),
+`make_methods_short.py` (single condensed paragraph) and
 `make_methods_oneparagraph.py` (one paragraph, display equations
-preserved verbatim), `make_explainer_full.py` (layperson explainer).
+preserved verbatim).
+
+*Note on non-ASCII content:* all documentation and the user interface
+are English. Source files contain some non-ASCII characters in two
+places only: inline code comments, and the curated Chinese-to-English
+disease/tissue/substance dictionaries inside `A-lib` (they enable
+querying PubMed with Chinese clinical terms, e.g. the Chinese name
+for depression; the dictionaries are functional data, and all outputs
+remain English).
 
 ## Citation & license
 
